@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.gRPC.grpc";
+
+package incident;
+
+service IncidentService {
+  rpc ListIncidents (ListIncidentsRequest) returns (ListIncidentsReply);
+  rpc CreateIncident (CreateIncidentRequest) returns (IncidentMessage);
+}
+
+message ListIncidentsRequest {
+  int32 limit = 1;
+}
+
+message ListIncidentsReply {
+  repeated IncidentMessage incidents = 1;
+}
+
+message CreateIncidentRequest {
+  string short_description = 1;
+  string description = 2;
+  string urgency = 3;
+  string impact = 4;
+}
+
+message IncidentMessage {
+  string sys_id = 1;
+  string number = 2;
+  string short_description = 3;
+  string state = 4;
+  string urgency = 5;
+}
